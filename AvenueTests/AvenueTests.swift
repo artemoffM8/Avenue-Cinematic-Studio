@@ -419,19 +419,13 @@ final class RouteReplayTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: url), original)
     }
 
-    func testMovieEncodesDecodableSilentH264() throws {
+    func testMovieEncodesDecodableSilentH264() async throws {
         let r = try XCTUnwrap(RouteReplay(profile([[(0, 1, 0), (0.01, 40, 10), (0.02, 11, 20)]])))
-        let finished = expectation(description: "Encode and decode on a worker queue")
-        DispatchQueue.global(qos: .default).async {
-            defer { finished.fulfill() }
-            do { try Self.checkMovie(r, terrain: nil) }
-            catch { XCTFail("Movie validation failed: \(error)") }
-        }
-        wait(for: [finished], timeout: 90)
+        try await Self.checkMovie(r, terrain: nil)
     }
 
     private static func checkMovie(_ r: RouteReplay, terrain: TerrainScene?,
-                                   quality: MovieExporter.Quality = .fullHD, look: TerrainLook = TerrainLook()) throws {
+                                   quality: MovieExporter.Quality = .fullHD, look: TerrainLook = TerrainLook()) async throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4")
         defer { try? FileManager.default.removeItem(at: url) }
         try MovieExporter.render(ReplayScene(r, unit: .metric), follow: true, seconds: 1, to: url,
@@ -441,25 +435,21 @@ final class RouteReplayTests: XCTestCase {
         XCTAssertEqual(dates.count, 3)
         for range in dates { XCTAssertTrue(bytes[range].allSatisfy { $0 == 0 }) }
         let asset = AVURLAsset(url: url)
-        let video = try XCTUnwrap(asset.tracks(withMediaType: .video).first)
-        XCTAssertEqual(asset.tracks.count, 1)
-        let loaded = XCTestExpectation(description: "Read movie metadata asynchronously")
-        asset.loadValuesAsynchronously(forKeys: ["metadata"]) {
-            XCTAssertEqual(asset.statusOfValue(forKey: "metadata", error: nil), .loaded)
-            XCTAssertTrue(asset.metadata.isEmpty)
-            loaded.fulfill()
-        }
-        XCTAssertEqual(XCTWaiter.wait(for: [loaded], timeout: 10), .completed)
-        let descriptions = try XCTUnwrap(video.formatDescriptions as? [CMFormatDescription])
+        let (tracks, metadata, length) = try await asset.load(.tracks, .metadata, .duration)
+        XCTAssertEqual(tracks.count, 1)
+        XCTAssertTrue(metadata.isEmpty)
+        let video = try XCTUnwrap(tracks.first { $0.mediaType == .video })
+        let (descriptions, transform, dimensions, fps) = try await video.load(
+            .formatDescriptions, .preferredTransform, .naturalSize, .nominalFrameRate)
         let description = try XCTUnwrap(descriptions.first)
         XCTAssertEqual(CMFormatDescriptionGetMediaSubType(description), kCMVideoCodecType_H264)
         var size = terrain == nil ? CGSize(width: 1280, height: 720) :
             (quality == .uhd ? CGSize(width: 3840, height: 2160) : CGSize(width: 1920, height: 1080))
         if look.studio?.portrait == true { size = CGSize(width: size.height, height: size.width) }
-        XCTAssertEqual(video.preferredTransform, .identity)
-        XCTAssertEqual(video.naturalSize, size)
-        XCTAssertEqual(video.nominalFrameRate, 30, accuracy: 0.1)
-        XCTAssertEqual(asset.duration.seconds, 1, accuracy: 0.01)
+        XCTAssertEqual(transform, .identity)
+        XCTAssertEqual(dimensions, size)
+        XCTAssertEqual(fps, 30, accuracy: 0.1)
+        XCTAssertEqual(length.seconds, 1, accuracy: 0.01)
         let reader = try AVAssetReader(asset: asset)
         let output = AVAssetReaderTrackOutput(track: video, outputSettings: [
             kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA
@@ -480,15 +470,9 @@ final class RouteReplayTests: XCTestCase {
 }
 
 extension RouteReplayTests {
-    func testTerrainExportDecodesFullHD() throws {
+    func testTerrainExportDecodesFullHD() async throws {
         let r = try XCTUnwrap(RouteReplay(profile([[(0, 100, 0), (0.01, 180, 10), (0.02, 150, 20)]])))
-        let finished = expectation(description: "Decode 1080p")
-        DispatchQueue.global().async {
-            defer { finished.fulfill() }
-            do { try Self.checkMovie(r, terrain: TerrainScene(r, unit: .metric)) }
-            catch { XCTFail("Terrain movie validation failed: \(error)") }
-        }
-        wait(for: [finished], timeout: 90)
+        try await Self.checkMovie(r, terrain: TerrainScene(r, unit: .metric))
     }
 
     func testTerrainCameraSeeksDeterministicallyAndReturnsToOverview() throws {
@@ -691,15 +675,9 @@ extension RouteReplayTests {
         }
     }
 
-    func testTerrainExportDecodesUHD() throws {
+    func testTerrainExportDecodesUHD() async throws {
         let r = try XCTUnwrap(RouteReplay(profile([[(0, 100, 0), (0.01, 180, 10), (0.02, 150, 20)]])))
-        let finished = expectation(description: "Decode all 30 frames of the 4K movie")
-        DispatchQueue.global().async {
-            defer { finished.fulfill() }
-            do { try Self.checkMovie(r, terrain: TerrainScene(r, unit: .metric), quality: .uhd) }
-            catch { XCTFail("UHD movie validation failed") }
-        }
-        wait(for: [finished], timeout: 90)
+        try await Self.checkMovie(r, terrain: TerrainScene(r, unit: .metric), quality: .uhd)
     }
 
     func testTerrainRejectsIncorrectTargetBeforeDrawing() throws {
@@ -901,22 +879,15 @@ extension RouteReplayTests {
         XCTAssertEqual(flakes, try frame(0.25, clouds: 0, snow: 1))
     }
 
-    func testStudioEncodesPortraitFullHDAndUHD() throws {
+    func testStudioEncodesPortraitFullHDAndUHD() async throws {
         try XCTSkipIf(MTLCreateSystemDefaultDevice() == nil, "Requires Metal")
         let r = try XCTUnwrap(RouteReplay(profile([[(0, 110, nil), (0.01, 450, nil), (0.02, 150, nil)]])))
-        let finished = expectation(description: "Decode both portrait sizes")
-        DispatchQueue.global().async {
-            defer { finished.fulfill() }
-            do {
-                let scene = try TerrainScene(r, unit: .metric)
-                var studio = CinematicStudio()
-                try Self.checkMovie(r, terrain: scene, look: TerrainLook(studio: studio))
-                studio.camera = .route
-                studio.overlay = .stats
-                try Self.checkMovie(r, terrain: scene, quality: .uhd, look: TerrainLook(studio: studio))
-            } catch { XCTFail("Portrait movie validation failed") }
-        }
-        wait(for: [finished], timeout: 90)
+        let scene = try TerrainScene(r, unit: .metric)
+        var studio = CinematicStudio()
+        try await Self.checkMovie(r, terrain: scene, look: TerrainLook(studio: studio))
+        studio.camera = .route
+        studio.overlay = .stats
+        try await Self.checkMovie(r, terrain: scene, quality: .uhd, look: TerrainLook(studio: studio))
     }
 }
 
@@ -1092,54 +1063,49 @@ final class StudioSoundTests: XCTestCase {
 }
 
 extension RouteReplayTests {
-    func testStudioStereoExportTimingPrivacyAndDecode() throws {
+    func testStudioStereoExportTimingPrivacyAndDecode() async throws {
         try XCTSkipIf(MTLCreateSystemDefaultDevice() == nil, "Requires Metal")
         let r = try XCTUnwrap(RouteReplay(profile([[(0, 110, nil), (0.01, 450, nil), (0.02, 150, nil)]])))
-        let finished = expectation(description: "Decode a complete stereo movie")
-        DispatchQueue.global().async {
-            defer { finished.fulfill() }
-            do {
-                let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4")
-                defer { try? FileManager.default.removeItem(at: url) }
-                let scene = try TerrainScene(r, unit: .metric)
-                var film = CinematicStudio()
-                film.beatSync = true
-                let progress = Progress(totalUnitCount: 1)
-                try MovieExporter.render(ReplayScene(r, unit: .metric), follow: true, seconds: 15, to: url,
-                    progress: progress, terrain: scene, look: TerrainLook(studio: film), mix: StudioMix())
-                XCTAssertEqual(progress.completedUnitCount, 450)
-                let data = try Data(contentsOf: url, options: .alwaysMapped)
-                let fields = try MovieHeaderDates.fields(in: data)
-                XCTAssertEqual(fields.count, 5)
-                for field in fields { XCTAssertTrue(data[field].allSatisfy { $0 == 0 }) }
-                let asset = AVURLAsset(url: url)
-                XCTAssertEqual(asset.tracks.count, 2)
-                let track = try XCTUnwrap(asset.tracks(withMediaType: .audio).first)
-                let video = try XCTUnwrap(asset.tracks(withMediaType: .video).first)
-                XCTAssertEqual(track.timeRange.start.seconds, 0, accuracy: 0.001)
-                XCTAssertEqual(track.timeRange.duration.seconds, video.timeRange.duration.seconds, accuracy: 0.001)
-                XCTAssertTrue(asset.metadata.isEmpty)
-                let formats = try XCTUnwrap(track.formatDescriptions as? [CMFormatDescription])
-                let fmt = try XCTUnwrap(formats.first)
-                XCTAssertEqual(CMFormatDescriptionGetMediaSubType(fmt), kAudioFormatMPEG4AAC)
-                let audio = try XCTUnwrap(CMAudioFormatDescriptionGetStreamBasicDescription(fmt)).pointee
-                XCTAssertEqual(audio.mChannelsPerFrame, 2)
-                XCTAssertEqual(audio.mSampleRate, 48000)
-                let reader = try AVAssetReader(asset: asset)
-                let out = AVAssetReaderTrackOutput(track: track, outputSettings: [
-                    AVFormatIDKey: kAudioFormatLinearPCM, AVLinearPCMBitDepthKey: 16,
-                    AVLinearPCMIsFloatKey: false, AVLinearPCMIsNonInterleaved: false])
-                reader.add(out)
-                XCTAssertTrue(reader.startReading())
-                var samples = 0
-                while let b = out.copyNextSampleBuffer() {
-                    XCTAssertEqual(CMSampleBufferGetPresentationTimeStamp(b).seconds, Double(samples)/48000, accuracy: 0.00005)
-                    samples += CMSampleBufferGetNumSamples(b)
-                }
-                XCTAssertEqual(reader.status, .completed)
-                XCTAssertEqual(samples, 15*48000)
-            } catch { XCTFail("Stereo export validation failed. \(error)") }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4")
+        defer { try? FileManager.default.removeItem(at: url) }
+        let scene = try TerrainScene(r, unit: .metric)
+        var film = CinematicStudio()
+        film.beatSync = true
+        let progress = Progress(totalUnitCount: 1)
+        try MovieExporter.render(ReplayScene(r, unit: .metric), follow: true, seconds: 15, to: url,
+            progress: progress, terrain: scene, look: TerrainLook(studio: film), mix: StudioMix())
+        XCTAssertEqual(progress.completedUnitCount, 450)
+        let data = try Data(contentsOf: url, options: .alwaysMapped)
+        let fields = try MovieHeaderDates.fields(in: data)
+        XCTAssertEqual(fields.count, 5)
+        for field in fields { XCTAssertTrue(data[field].allSatisfy { $0 == 0 }) }
+        let asset = AVURLAsset(url: url)
+        let (tracks, metadata) = try await asset.load(.tracks, .metadata)
+        XCTAssertEqual(tracks.count, 2)
+        let track = try XCTUnwrap(tracks.first { $0.mediaType == .audio })
+        let video = try XCTUnwrap(tracks.first { $0.mediaType == .video })
+        let (audioRange, formats) = try await track.load(.timeRange, .formatDescriptions)
+        let videoRange = try await video.load(.timeRange)
+        XCTAssertEqual(audioRange.start.seconds, 0, accuracy: 0.001)
+        XCTAssertEqual(audioRange.duration.seconds, videoRange.duration.seconds, accuracy: 0.001)
+        XCTAssertTrue(metadata.isEmpty)
+        let fmt = try XCTUnwrap(formats.first)
+        XCTAssertEqual(CMFormatDescriptionGetMediaSubType(fmt), kAudioFormatMPEG4AAC)
+        let audio = try XCTUnwrap(CMAudioFormatDescriptionGetStreamBasicDescription(fmt)).pointee
+        XCTAssertEqual(audio.mChannelsPerFrame, 2)
+        XCTAssertEqual(audio.mSampleRate, 48000)
+        let reader = try AVAssetReader(asset: asset)
+        let out = AVAssetReaderTrackOutput(track: track, outputSettings: [
+            AVFormatIDKey: kAudioFormatLinearPCM, AVLinearPCMBitDepthKey: 16,
+            AVLinearPCMIsFloatKey: false, AVLinearPCMIsNonInterleaved: false])
+        reader.add(out)
+        XCTAssertTrue(reader.startReading())
+        var samples = 0
+        while let b = out.copyNextSampleBuffer() {
+            XCTAssertEqual(CMSampleBufferGetPresentationTimeStamp(b).seconds, Double(samples)/48000, accuracy: 0.00005)
+            samples += CMSampleBufferGetNumSamples(b)
         }
-        wait(for: [finished], timeout: 120)
+        XCTAssertEqual(reader.status, .completed)
+        XCTAssertEqual(samples, 15*48000)
     }
 }
