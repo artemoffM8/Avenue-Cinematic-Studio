@@ -9,6 +9,7 @@
 import Cocoa
 import CoreGPX
 import MapKit
+import UniformTypeIdentifiers
 
 class Document: NSDocument {
     
@@ -49,9 +50,15 @@ class Document: NSDocument {
         //viewController.mapView.loadedGPXFile(gpx)
         viewController.mapView.loadedGPXData(data, windowController)
         viewController.filePath = fileURL?.absoluteString ?? ""
-        Swift.print(viewController.filePath)
             
-        windowController.fileImageView.image = NSWorkspace.shared.icon(forFileType: "public.gpx").resize(withSize: NSSize(width: 22, height: 22))
+        let icon: NSImage
+        if #available(macOS 11, *) {
+            let gpx = UTType(filenameExtension: "gpx") ?? .xml
+            icon = NSWorkspace.shared.icon(for: gpx)
+        } else {
+            icon = NSWorkspace.shared.icon(forFileType: "public.gpx")
+        }
+        windowController.fileImageView.image = icon.resize(withSize: NSSize(width: 22, height: 22))
         windowController.fileImageView.fileURL = fileURL
         
         appDelegate.enableViewMenuItem()

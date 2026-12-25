@@ -16,6 +16,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     // false == mini map will be SHOWN
     var hideMiniMap = false
     
+    var replayWindow: ReplayWindow?
     let launch = NSWindowController(windowNibName: "LaunchWindow")
     let prefs = Preferences.shared
     

@@ -16,6 +16,10 @@ class ViewController: NSViewController, MKMapViewDelegate {
 
     /// main map that forms main view. Displays actual gps log and user interactable.
     @IBOutlet weak var mapView: MapView!
+    @IBOutlet private weak var mapBottom: NSLayoutConstraint!
+    private let elevationView = ElevationProfileView(frame: .zero)
+    private var selectionLines: [MKPolyline] = []
+    private var elevationMarker: MKPointAnnotation?
     
     // from OpenGPXTracker-iOS
     /// Overlay that holds map tiles
@@ -180,10 +184,64 @@ class ViewController: NSViewController, MKMapViewDelegate {
     let cursorFollowLabel = NSTextField(labelWithString: "")
     var lastCursorCoordinates: CLLocationCoordinate2D?
     
+    var replaySection: ClosedRange<Int>? { elevationView.selection }
+
+    func currentReplay() -> RouteReplay? {
+        guard let profile = mapView.elevationProfile else { return nil }
+        return RouteReplay(profile, section: elevationView.selection)
+    }
+
+    func setReplayCursor(_ coordinate: CLLocationCoordinate2D?, distance: Double? = nil) {
+        elevationView.replayDistance = distance
+        elevationView.onSelection?(coordinate)
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         mmHidden = Preferences.shared.hideMiniMap
         mapView.delegate = self
+        elevationView.translatesAutoresizingMaskIntoConstraints = false
+        elevationView.isHidden = true
+        view.addSubview(elevationView)
+        NSLayoutConstraint.activate([
+            elevationView.topAnchor.constraint(equalTo: mapView.bottomAnchor),
+            elevationView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            elevationView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            elevationView.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+        ])
+        let replayButton = NSButton(title: "▶ Replay", target: NSApp.delegate, action: #selector(AppDelegate.routeReplay(_:)))
+        replayButton.controlSize = .small
+        replayButton.translatesAutoresizingMaskIntoConstraints = false
+        replayButton.toolTip = "Replay the selected section or the entire route (⇧⌘R)"
+        elevationView.addSubview(replayButton)
+        NSLayoutConstraint.activate([
+            replayButton.leadingAnchor.constraint(equalTo: elevationView.leadingAnchor, constant: 9),
+            replayButton.topAnchor.constraint(equalTo: elevationView.topAnchor, constant: 3)
+        ])
+        elevationView.onRange = { [weak self] range in
+            guard let self = self else { return }
+            self.mapView.removeOverlays(self.selectionLines)
+            self.selectionLines.removeAll()
+            guard let range = range, let profile = self.mapView.elevationProfile else { return }
+            self.selectionLines = profile.segments(in: range).map {
+                MKPolyline(coordinates: $0, count: $0.count)
+            }
+            self.mapView.addOverlays(self.selectionLines, level: .aboveLabels)
+        }
+        elevationView.onSelection = { [weak self] coordinate in
+            guard let self = self else { return }
+            if let coordinate = coordinate {
+                let marker = self.elevationMarker ?? MKPointAnnotation()
+                marker.coordinate = coordinate
+                if self.elevationMarker == nil {
+                    self.elevationMarker = marker
+                    self.mapView.addAnnotation(marker)
+                }
+            } else if let marker = self.elevationMarker {
+                self.mapView.removeAnnotation(marker)
+                self.elevationMarker = nil
+            }
+        }
         
         // Do any additional setup after loading the view.
         
@@ -200,7 +258,7 @@ class ViewController: NSViewController, MKMapViewDelegate {
         miniMap.delegate = mmDelegate
         // size of minimap
         let kSize: CGFloat = mmSize.preferredSize(mapView.frame.width, mapView.frame.height)
-        mmBackingView = NSView(frame: NSRect(x: 10, y: mapView.frame.minY + 10, width: kSize, height: kSize))
+        mmBackingView = NSView(frame: NSRect(x: 10, y: mapView.bounds.minY + 10, width: kSize, height: kSize))
         miniMap.frame = NSRect(x: 0, y: 0, width: kSize, height: kSize)
         mmBackingView.addSubview(miniMap)
         mapView.addSubview(mmBackingView)
@@ -309,7 +367,7 @@ class ViewController: NSViewController, MKMapViewDelegate {
         DistributedNotificationCenter.default.addObserver(self, selector: #selector(themeDidChange(_:)), name: NSNotification.Name(rawValue: "AppleInterfaceThemeChangedNotification"), object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(miniMapDidChange(_:)), name: .miniMapAction, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(viewSizeDidChange(_:)), name: Notification.Name("NSWindowDidResizeNotification"), object: nil)
-        NotificationCenter.default.addObserver(self, selector: #selector(gpxFileFinishedLoading(_:)), name: Notification.Name("GPXFileFinishedLoading"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(gpxFileFinishedLoading(_:)), name: Notification.Name("GPXFileFinishedLoading"), object: mapView)
         NotificationCenter.default.addObserver(self, selector: #selector(decodeRestorableState(_:)), name: Notification.Name("DecodeRestorableState"), object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(cacheSettingsDidChange(_:)), name: Notification.Name("CacheSettingsDidChange"), object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(retinaSettingDidChange(_:)), name: Notification.Name("RetinaSettingDidChange"), object: nil)
@@ -397,7 +455,12 @@ class ViewController: NSViewController, MKMapViewDelegate {
     
     func shouldUpdateCursor() {
         if let point = self.view.window?.convertPoint(fromScreen: NSEvent.mouseLocation) {
-            let coordinates = self.mapView.convert(point, toCoordinateFrom: self.view)
+            let mapPoint = mapView.convert(point, from: nil) as NSPoint
+            guard mapView.bounds.contains(mapPoint) else {
+                cursorFollowLabel.isHidden = true
+                return
+            }
+            let coordinates = self.mapView.convert(point, toCoordinateFrom: nil)
             self.lastCursorCoordinates = coordinates
             
             let dateFormatter = DateFormatter()
@@ -422,12 +485,12 @@ class ViewController: NSViewController, MKMapViewDelegate {
                     self.cursorFollowLabel.stringValue = String(format: " %.6f,\n %.6f", coordinates.latitude, coordinates.longitude)
                 }
                 
-                let frame = self.view.frame
+                let frame = mapView.bounds
                 
                 let offset = 9.0
                 
-                var x = point.x + offset
-                var y = (frame.height - point.y) + offset
+                var x = mapPoint.x + offset
+                var y = mapPoint.y + offset
                 
                 if x + width > frame.width {
                     x -= (width + offset)
@@ -488,6 +551,40 @@ class ViewController: NSViewController, MKMapViewDelegate {
     }
     
     @objc func gpxFileFinishedLoading(_ sender: Notification) {
+        let profile = mapView.elevationProfile
+        elevationView.totals = mapView.totals
+        elevationView.profile = profile
+        elevationView.isHidden = profile == nil
+        let height: CGFloat = profile == nil ? 0 : ElevationProfileView.preferredHeight
+        if let window = view.window, profile != nil {
+            window.minSize.height = max(window.minSize.height, 428)
+            if window.frame.height < window.minSize.height {
+                let extra = window.minSize.height - window.frame.height
+                var frame = window.frame
+                frame.size.height += extra
+                frame.origin.y -= extra
+                window.setFrame(frame, display: true)
+            }
+        }
+        let picker = glassView ?? dropDownMenu
+        picker.frame = picker.frame.offsetBy(dx: 0, dy: height - mapBottom.constant)
+        mapBottom.constant = height
+        view.layoutSubtreeIfNeeded()
+        if profile != nil {
+            // Reserve the left edge for the map controls, even in a narrow window.
+            var bounds = mapView.overlays.compactMap { ($0 as? MKPolyline)?.boundingMapRect }
+                .reduce(MKMapRect.null) { $0.union($1) }
+            for waypoint in mapView.annotations where CLLocationCoordinate2DIsValid(waypoint.coordinate) {
+                let point = MKMapPoint(waypoint.coordinate)
+                bounds = bounds.union(MKMapRect(x: point.x, y: point.y, width: 1, height: 1))
+            }
+            if !bounds.isNull {
+                let left = max(picker.frame.maxX, mmHidden ? 0 : mmBackingView.frame.maxX) + 18
+                let insets = NSEdgeInsets(top: 22, left: left, bottom: 22, right: 22)
+                mapView.setVisibleMapRect(bounds.insetBy(dx: -1, dy: -1), edgePadding: insets, animated: false)
+            }
+        }
+
         skipCounter = 3 // force bound to update
         setBoundsSize(width: boxWidth, height: boxHeight)
         for overlay in mapView.overlays {
@@ -594,7 +691,7 @@ class ViewController: NSViewController, MKMapViewDelegate {
         
         // dispatch after to prevent erronous frame sizes.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-            self.mmBackingView.animator().frame = NSRect(x: 10, y: self.mapView.frame.minY + 10, width: kSize, height: kSize)
+            self.mmBackingView.animator().frame = NSRect(x: 10, y: self.mapView.bounds.minY + 10, width: kSize, height: kSize)
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
             self.miniMap.animator().frame = NSRect(x: 0, y: 0, width: kSize, height: kSize)
@@ -626,6 +723,7 @@ class ViewController: NSViewController, MKMapViewDelegate {
     
     @objc func distanceUnitDidChange(_ sender: NSNotification) {
         self.mapView.updateBarInfo()
+        elevationView.updateStats()
     }
     
     @objc func toggleCursorFollowerVisibility(_ sender: NSNotification) {
@@ -641,13 +739,41 @@ class ViewController: NSViewController, MKMapViewDelegate {
         }
     }
     
-    //
+    // Center the marker on the recorded point so a tall pin cannot clip at the map edge.
+    func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
+        guard annotation === elevationMarker else { return nil }
+        let identifier = "ElevationCursor"
+        let cursor = mapView.dequeueReusableAnnotationView(withIdentifier: identifier)
+            ?? MKAnnotationView(annotation: annotation, reuseIdentifier: identifier)
+        cursor.annotation = annotation
+        cursor.isEnabled = false
+        cursor.displayPriority = .required
+        if cursor.image == nil {
+            cursor.image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
+                NSColor.black.withAlphaComponent(0.35).setFill()
+                NSBezierPath(ovalIn: NSRect(x: 0, y: 0, width: 18, height: 18)).fill()
+                NSColor.white.setFill()
+                NSBezierPath(ovalIn: NSRect(x: 1, y: 1, width: 16, height: 16)).fill()
+                NSColor.systemBlue.setFill()
+                NSBezierPath(ovalIn: NSRect(x: 4, y: 4, width: 10, height: 10)).fill()
+                return true
+            }
+        }
+        return cursor
+    }
+
     /// Displays the line for each segment
     func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
         if overlay.isKind(of: MKTileOverlay.self) {
             return mapView.mapCacheRenderer(forOverlay: overlay)
         }
         
+        if selectionLines.contains(where: { $0 === overlay }) {
+            let renderer = MKPolylineRenderer(overlay: overlay)
+            renderer.strokeColor = .systemOrange
+            renderer.lineWidth = 6
+            return renderer
+        }
         if overlay is MKPolyline {
             let pr: MKPolylineRenderer
             if Preferences.shared.showDirectionalArrows {
@@ -685,7 +811,7 @@ class ViewController: NSViewController, MKMapViewDelegate {
         // anything above 1.25, appears to make bounding box super inaccurate.
         // 1.85 for current zoom easeOutQuad algorithm
         // not accurate at latitude boundaries (mercator projection)
-        if region.span.latitudeDelta > 1.85 {
+        if region.span.latitudeDelta > 1.85 || mapView.bounds.height < mmBackingView.frame.height + 70 {
             miniMap.animator().isHidden = true
             mmBoundsReached = true
             return

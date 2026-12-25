@@ -16,6 +16,8 @@ class MapView: MKMapView {
         return self.window?.windowController?.document as? Document
     }
     
+    private(set) var elevationProfile: ElevationProfile?
+    private(set) var totals: RouteAnalytics?
     private var trackLength = 0.0
     private var trackDuration = 0.0
     
@@ -45,6 +47,8 @@ class MapView: MKMapView {
 
             // Parsing. Async as it may take a long time, dependent on file.
             let fileGPX = GPXParser(withData: data).parsedData()
+            let profile = fileGPX.map(ElevationProfile.init)
+            let stats = profile?.statistics()
             
             // UI end parse release
             DispatchQueue.main.sync {
@@ -53,37 +57,17 @@ class MapView: MKMapView {
                 indicator.removeFromSuperview()
                 visualView.removeFromSuperview()
                 indicator.stopAnimation(self)
-                guard let fileGPX = fileGPX else { return }
-                var length = 0.0
-                var timeInterval = 0.0
-                for track in fileGPX.tracks {
-                    for trackseg in track.segments {
-                        length += trackseg.length()
-                    }
-                    for trackseg in track.segments {
-                        guard let startTime = trackseg.points.first?.time,
-                              let endTime = trackseg.points.last?.time else { continue }
-                        let timeBetween = endTime.timeIntervalSince(startTime)
-                        timeInterval += timeBetween
-                    }
-                }
-                
-                for route in fileGPX.routes {
-                    length += route.length()
-                    guard let startTime = route.points.first?.time,
-                          let endTime = route.points.last?.time else { continue }
-                    let timeBetween = endTime.timeIntervalSince(startTime)
-                    timeInterval += timeBetween
-                }
-                
-                self.trackLength = length
-                self.trackDuration = timeInterval
+                guard let fileGPX = fileGPX, let profile = profile, let document = self.document else { return }
+                self.totals = stats
+                self.trackLength = profile.distance
+                self.elevationProfile = profile.isVisible ? profile : nil
+                self.trackDuration = stats?.duration ?? 0
                 
                 self.updateBarInfo()
 
-                self.document?.gpx = fileGPX
+                document.gpx = fileGPX
                 self.loadedGPXFile()
-                NotificationCenter.default.post(Notification(name: Notification.Name("GPXFileFinishedLoading")))
+                NotificationCenter.default.post(Notification(name: Notification.Name("GPXFileFinishedLoading"), object: self))
             }
 
         }
@@ -99,8 +83,6 @@ class MapView: MKMapView {
     func loadedGPXFile() {
         guard let document = document, let root = document.gpx else { fatalError("this shouldn't happen...") }
         document.extent = .init()
-        
-        print("MapView: GPX Object Loaded \(root)")
         
         for waypoint in root.waypoints {
             self.addAnnotation(waypoint)
@@ -133,7 +115,7 @@ class MapView: MKMapView {
         document.extent.region.span.latitudeDelta *= 1.25
         document.extent.region.span.longitudeDelta *= 1.25
         
-        self.setRegion(document.extent.region, animated: true)
+        if elevationProfile == nil { setRegion(document.extent.region, animated: true) }
         
     }
     

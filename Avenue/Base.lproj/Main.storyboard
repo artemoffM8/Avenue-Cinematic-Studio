@@ -394,6 +394,16 @@
                                                 </items>
                                             </menu>
                                         </menuItem>
+                                        <menuItem title="Route Replay…" keyEquivalent="R" id="aVx-tE-cP8">
+                                            <connections>
+                                                <action selector="routeReplay:" target="Voe-Tx-rLC" id="AV7-Rf-zR5"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Privacy Guard…" keyEquivalent="E" id="z8n-Yr-eaF">
+                                            <connections>
+                                                <action selector="privacyGuard:" target="Voe-Tx-rLC" id="iVT-DC-TZ8"/>
+                                            </connections>
+                                        </menuItem>
                                         <menuItem isSeparatorItem="YES" id="m54-Is-iLE"/>
                                         <menuItem title="Close" keyEquivalent="w" id="DVo-aG-piG">
                                             <connections>
@@ -611,6 +621,7 @@
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="mapBottom" destination="NNq-vk-18k" id="3ud-Rk-OG1"/>
                         <outlet property="mapView" destination="QKA-GJ-N3C" id="PFi-US-w2e"/>
                     </connections>
                 </viewController>

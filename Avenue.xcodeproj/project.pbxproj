@@ -48,6 +48,9 @@
 		BF4F5AB322D1FBCD00C8E95A /* Document.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF4F5AB222D1FBCD00C8E95A /* Document.swift */; };
 		BF4F5AB522D1FBCF00C8E95A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BF4F5AB422D1FBCF00C8E95A /* Assets.xcassets */; };
 		BF4F5AB822D1FBCF00C8E95A /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = BF4F5AB622D1FBCF00C8E95A /* Main.storyboard */; };
+		EE1000000000000000000012 /* Terrain.metal in Resources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000012 /* Terrain.metal */; };
+		EE1000000000000000000017 /* Ridgeline.wav in Resources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000017 /* Ridgeline.wav */; };
+		EE1000000000000000000018 /* AlpineAir.wav in Resources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000018 /* AlpineAir.wav */; };
 		BF4F5AC422D1FBCF00C8E95A /* AvenueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF4F5AC322D1FBCF00C8E95A /* AvenueTests.swift */; };
 		BF5D102F2387F2C000F7D3C9 /* GPXExtentCoordinates.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF5D102E2387F2C000F7D3C9 /* GPXExtentCoordinates.swift */; };
 		BF626D7724CC6CBB007E2EEF /* MapCache in Frameworks */ = {isa = PBXBuildFile; productRef = BF626D7624CC6CBB007E2EEF /* MapCache */; };
@@ -67,6 +70,22 @@
 		BF9CFB0922F0787700658566 /* GPXWaypoint+MKAnnotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF9CFB0622F0787700658566 /* GPXWaypoint+MKAnnotation.swift */; };
 		BFE75161296829F000864EF4 /* GPXRoute+MapKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFE75160296829F000864EF4 /* GPXRoute+MapKit.swift */; };
 		BFF76B5422D36F4500C269D8 /* WindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFF76B5322D36F4500C269D8 /* WindowController.swift */; };
+		E504A32DACD540959703427A /* ElevationProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 925BA1534D354D6C9DBF3904 /* ElevationProfile.swift */; };
+		65A2993FD14A4558BF1EAE77 /* ElevationProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED1496BCA99441299ECF9818 /* ElevationProfileView.swift */; };
+		EE1000000000000000000007 /* TerrainScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000007 /* TerrainScene.swift */; };
+		EE1000000000000000000010 /* HeightMosaic.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000010 /* HeightMosaic.swift */; };
+		EE1000000000000000000011 /* TerrainMetal.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000011 /* TerrainMetal.swift */; };
+		EE1000000000000000000013 /* CinematicStudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000013 /* CinematicStudio.swift */; };
+		EE1000000000000000000014 /* StudioInspector.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000014 /* StudioInspector.swift */; };
+		EE1000000000000000000015 /* StudioAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000015 /* StudioAudio.swift */; };
+		EE1000000000000000000016 /* SoundDesk.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000016 /* SoundDesk.swift */; };
+		EE1000000000000000000008 /* Terrain.cpp in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000008 /* Terrain.cpp */; settings = {COMPILER_FLAGS = "-O2"; }; };
+		EE1000000000000000000006 /* ReplayWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000006 /* ReplayWindow.swift */; };
+		EE1000000000000000000005 /* MovieExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000005 /* MovieExporter.swift */; };
+		EE1000000000000000000004 /* ReplayScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000004 /* ReplayScene.swift */; };
+		EE1000000000000000000003 /* RouteReplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000003 /* RouteReplay.swift */; };
+		EE1000000000000000000002 /* PrivacyGuard.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000002 /* PrivacyGuard.swift */; };
+		EE1000000000000000000001 /* RouteAnalytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE2000000000000000000001 /* RouteAnalytics.swift */; };
 		BFF76B5622D3819100C269D8 /* MapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFF76B5522D3819100C269D8 /* MapView.swift */; };
 /* End PBXBuildFile section */
 
@@ -160,6 +179,26 @@
 		BF9CFB0622F0787700658566 /* GPXWaypoint+MKAnnotation.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "GPXWaypoint+MKAnnotation.swift"; sourceTree = "<group>"; };
 		BFE75160296829F000864EF4 /* GPXRoute+MapKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GPXRoute+MapKit.swift"; sourceTree = "<group>"; };
 		BFF76B5322D36F4500C269D8 /* WindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowController.swift; sourceTree = "<group>"; };
+		925BA1534D354D6C9DBF3904 /* ElevationProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElevationProfile.swift; sourceTree = "<group>"; };
+		ED1496BCA99441299ECF9818 /* ElevationProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElevationProfileView.swift; sourceTree = "<group>"; };
+		EE2000000000000000000007 /* TerrainScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerrainScene.swift; sourceTree = "<group>"; };
+		EE2000000000000000000010 /* HeightMosaic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeightMosaic.swift; sourceTree = "<group>"; };
+		EE2000000000000000000011 /* TerrainMetal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerrainMetal.swift; sourceTree = "<group>"; };
+		EE2000000000000000000013 /* CinematicStudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CinematicStudio.swift; sourceTree = "<group>"; };
+		EE2000000000000000000014 /* StudioInspector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioInspector.swift; sourceTree = "<group>"; };
+		EE2000000000000000000015 /* StudioAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioAudio.swift; sourceTree = "<group>"; };
+		EE2000000000000000000016 /* SoundDesk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundDesk.swift; sourceTree = "<group>"; };
+		EE2000000000000000000012 /* Terrain.metal */ = {isa = PBXFileReference; explicitFileType = text; path = Terrain.metal; sourceTree = "<group>"; };
+		EE2000000000000000000017 /* Ridgeline.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = Ridgeline.wav; sourceTree = "<group>"; };
+		EE2000000000000000000018 /* AlpineAir.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = AlpineAir.wav; sourceTree = "<group>"; };
+		EE2000000000000000000008 /* Terrain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Terrain.cpp; sourceTree = "<group>"; };
+		EE2000000000000000000009 /* Terrain.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Terrain.h; sourceTree = "<group>"; };
+		EE2000000000000000000006 /* ReplayWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplayWindow.swift; sourceTree = "<group>"; };
+		EE2000000000000000000005 /* MovieExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieExporter.swift; sourceTree = "<group>"; };
+		EE2000000000000000000004 /* ReplayScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplayScene.swift; sourceTree = "<group>"; };
+		EE2000000000000000000003 /* RouteReplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteReplay.swift; sourceTree = "<group>"; };
+		EE2000000000000000000002 /* PrivacyGuard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyGuard.swift; sourceTree = "<group>"; };
+		EE2000000000000000000001 /* RouteAnalytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteAnalytics.swift; sourceTree = "<group>"; };
 		BFF76B5522D3819100C269D8 /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -271,6 +310,26 @@
 				12FA7B80289FA49B0053358A /* User Preferences */,
 				BF4F5AAE22D1FBCD00C8E95A /* AppDelegate.swift */,
 				BF4F5AB022D1FBCD00C8E95A /* ViewController.swift */,
+				925BA1534D354D6C9DBF3904 /* ElevationProfile.swift */,
+				ED1496BCA99441299ECF9818 /* ElevationProfileView.swift */,
+				EE2000000000000000000007 /* TerrainScene.swift */,
+				EE2000000000000000000010 /* HeightMosaic.swift */,
+				EE2000000000000000000011 /* TerrainMetal.swift */,
+				EE2000000000000000000013 /* CinematicStudio.swift */,
+				EE2000000000000000000014 /* StudioInspector.swift */,
+				EE2000000000000000000015 /* StudioAudio.swift */,
+				EE2000000000000000000016 /* SoundDesk.swift */,
+				EE2000000000000000000012 /* Terrain.metal */,
+				EE2000000000000000000017 /* Ridgeline.wav */,
+				EE2000000000000000000018 /* AlpineAir.wav */,
+				EE2000000000000000000008 /* Terrain.cpp */,
+				EE2000000000000000000009 /* Terrain.h */,
+				EE2000000000000000000006 /* ReplayWindow.swift */,
+				EE2000000000000000000005 /* MovieExporter.swift */,
+				EE2000000000000000000004 /* ReplayScene.swift */,
+				EE2000000000000000000003 /* RouteReplay.swift */,
+				EE2000000000000000000002 /* PrivacyGuard.swift */,
+				EE2000000000000000000001 /* RouteAnalytics.swift */,
 				BFF76B5522D3819100C269D8 /* MapView.swift */,
 				BFF76B5322D36F4500C269D8 /* WindowController.swift */,
 				120B51FF26DD370A00110657 /* AboutViewController.swift */,
@@ -472,6 +531,9 @@
 				12B1A1A024A0B428005F781F /* Credits.html in Resources */,
 				120A142A249D055F0014E690 /* LaunchWindow.xib in Resources */,
 				BF4F5AB822D1FBCF00C8E95A /* Main.storyboard in Resources */,
+				EE1000000000000000000012 /* Terrain.metal in Resources */,
+				EE1000000000000000000017 /* Ridgeline.wav in Resources */,
+				EE1000000000000000000018 /* AlpineAir.wav in Resources */,
 				BF4D8B4E2E75A16E0005B6E4 /* AppIcon.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -529,6 +591,22 @@
 				1292DD44289D6F3000D42E77 /* PageSetupPreferences.swift in Sources */,
 				1214D2DB24BE0590002D399E /* PreferenceViewController.swift in Sources */,
 				122BD57B249F4C63006FBB2F /* Double+Measures.swift in Sources */,
+				E504A32DACD540959703427A /* ElevationProfile.swift in Sources */,
+				65A2993FD14A4558BF1EAE77 /* ElevationProfileView.swift in Sources */,
+				EE1000000000000000000007 /* TerrainScene.swift in Sources */,
+				EE1000000000000000000010 /* HeightMosaic.swift in Sources */,
+				EE1000000000000000000011 /* TerrainMetal.swift in Sources */,
+				EE1000000000000000000013 /* CinematicStudio.swift in Sources */,
+				EE1000000000000000000014 /* StudioInspector.swift in Sources */,
+				EE1000000000000000000015 /* StudioAudio.swift in Sources */,
+				EE1000000000000000000016 /* SoundDesk.swift in Sources */,
+				EE1000000000000000000008 /* Terrain.cpp in Sources */,
+				EE1000000000000000000006 /* ReplayWindow.swift in Sources */,
+				EE1000000000000000000005 /* MovieExporter.swift in Sources */,
+				EE1000000000000000000004 /* ReplayScene.swift in Sources */,
+				EE1000000000000000000003 /* RouteReplay.swift in Sources */,
+				EE1000000000000000000002 /* PrivacyGuard.swift in Sources */,
+				EE1000000000000000000001 /* RouteAnalytics.swift in Sources */,
 				BFF76B5622D3819100C269D8 /* MapView.swift in Sources */,
 				BF4F5AAF22D1FBCD00C8E95A /* AppDelegate.swift in Sources */,
 				BFE75161296829F000864EF4 /* GPXRoute+MapKit.swift in Sources */,
@@ -609,10 +687,9 @@
 				AUTOMATION_APPLE_EVENTS = NO;
 				CODE_SIGN_ENTITLEMENTS = GPXQuickLook/GPXQuickLook.entitlements;
 				CODE_SIGN_IDENTITY = "-";
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 157;
-				DEVELOPMENT_TEAM = 3X69W4AQD6;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -634,8 +711,9 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				"MACOSX_DEPLOYMENT_TARGET[sdk=macosx2*]" = 12.0;
 				MARKETING_VERSION = 1.6.1;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.vincent-neo.Avenue.GPXQuickLook";
+				PRODUCT_BUNDLE_IDENTIFIER = "local.avenue.CinematicStudio.GPXQuickLook";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
@@ -654,11 +732,10 @@
 			buildSettings = {
 				AUTOMATION_APPLE_EVENTS = NO;
 				CODE_SIGN_ENTITLEMENTS = GPXQuickLook/GPXQuickLook.entitlements;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 157;
-				DEVELOPMENT_TEAM = 3X69W4AQD6;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -680,8 +757,9 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				"MACOSX_DEPLOYMENT_TARGET[sdk=macosx2*]" = 12.0;
 				MARKETING_VERSION = 1.6.1;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.vincent-neo.Avenue.GPXQuickLook";
+				PRODUCT_BUNDLE_IDENTIFIER = "local.avenue.CinematicStudio.GPXQuickLook";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
 				RUNTIME_EXCEPTION_ALLOW_JIT = NO;
@@ -747,6 +825,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 10.12;
+				"MACOSX_DEPLOYMENT_TARGET[sdk=macosx2*]" = 12.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -803,6 +882,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 10.12;
+				"MACOSX_DEPLOYMENT_TARGET[sdk=macosx2*]" = 12.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
@@ -818,21 +898,22 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Avenue/Avenue.entitlements;
 				CODE_SIGN_IDENTITY = "-";
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 157;
-				DEVELOPMENT_TEAM = 3X69W4AQD6;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = Avenue/Info.plist;
+				SWIFT_OBJC_BRIDGING_HEADER = Avenue/Terrain.h;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				"MACOSX_DEPLOYMENT_TARGET[sdk=macosx2*]" = 12.0;
 				MARKETING_VERSION = 1.6.1;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.vincent-neo.Avenue";
+				PRODUCT_BUNDLE_IDENTIFIER = "local.avenue.CinematicStudio";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
@@ -845,21 +926,23 @@
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Avenue/Avenue.entitlements;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 157;
-				DEVELOPMENT_TEAM = 3X69W4AQD6;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = Avenue/Info.plist;
+				SWIFT_OBJC_BRIDGING_HEADER = Avenue/Terrain.h;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.travel";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				"MACOSX_DEPLOYMENT_TARGET[sdk=macosx2*]" = 12.0;
 				MARKETING_VERSION = 1.6.1;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.vincent-neo.Avenue";
+				PRODUCT_BUNDLE_IDENTIFIER = "local.avenue.CinematicStudio";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
@@ -871,7 +954,8 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				INFOPLIST_FILE = AvenueTests/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -880,7 +964,8 @@
 					"@loader_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
-				PRODUCT_BUNDLE_IDENTIFIER = neo.vincent.AvenueTests;
+				"MACOSX_DEPLOYMENT_TARGET[sdk=macosx2*]" = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.avenue.CinematicStudio.Tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Avenue.app/Contents/MacOS/Avenue";
@@ -892,7 +977,8 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				INFOPLIST_FILE = AvenueTests/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -901,7 +987,8 @@
 					"@loader_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
-				PRODUCT_BUNDLE_IDENTIFIER = neo.vincent.AvenueTests;
+				"MACOSX_DEPLOYMENT_TARGET[sdk=macosx2*]" = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.avenue.CinematicStudio.Tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Avenue.app/Contents/MacOS/Avenue";
@@ -915,10 +1002,9 @@
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CODE_SIGN_ENTITLEMENTS = "Avenue Thumbnails/Avenue_Thumbnails.entitlements";
 				CODE_SIGN_IDENTITY = "-";
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 157;
-				DEVELOPMENT_TEAM = 3X69W4AQD6;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
@@ -937,8 +1023,9 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				"MACOSX_DEPLOYMENT_TARGET[sdk=macosx2*]" = 12.0;
 				MARKETING_VERSION = 1.6.1;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.vincent-neo.Avenue.AvenueThumbnails";
+				PRODUCT_BUNDLE_IDENTIFIER = "local.avenue.CinematicStudio.AvenueThumbnails";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
 				RUNTIME_EXCEPTION_ALLOW_JIT = NO;
@@ -958,11 +1045,10 @@
 				AUTOMATION_APPLE_EVENTS = NO;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
 				CODE_SIGN_ENTITLEMENTS = "Avenue Thumbnails/Avenue_Thumbnails.entitlements";
-				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 157;
-				DEVELOPMENT_TEAM = 3X69W4AQD6;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
@@ -981,8 +1067,9 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				"MACOSX_DEPLOYMENT_TARGET[sdk=macosx2*]" = 12.0;
 				MARKETING_VERSION = 1.6.1;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.vincent-neo.Avenue.AvenueThumbnails";
+				PRODUCT_BUNDLE_IDENTIFIER = "local.avenue.CinematicStudio.AvenueThumbnails";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
 				RUNTIME_EXCEPTION_ALLOW_JIT = NO;

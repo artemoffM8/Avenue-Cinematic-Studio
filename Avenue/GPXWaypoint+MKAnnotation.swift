@@ -12,7 +12,13 @@ import CoreGPX
 /// Extends GPXWaypoint to support the MKAnnotation protocol. It allows to
 /// add the waypoint as a pin in the map
 ///
-extension GPXWaypoint : MKAnnotation {
+#if compiler(>=6.0)
+extension GPXWaypoint: @retroactive MKAnnotation {}
+#else
+extension GPXWaypoint: MKAnnotation {}
+#endif
+
+extension GPXWaypoint {
     
     ///
     /// Inits the point with a coordinate
