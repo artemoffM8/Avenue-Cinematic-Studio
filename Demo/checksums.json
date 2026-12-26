@@ -1,0 +1,15 @@
+{
+  "audio": {
+    "AlpineAir.wav": "0b04a16b06c035933c9a782939914ce3dff25028fdf0981b22d0ac596e4aea34",
+    "Ridgeline.wav": "5e033d8ac837b9172a3e519c13287a984df59b35eff74bcf5aa403194023532f"
+  },
+  "fixture": {
+    "Mont-Blanc.gpx": "db276e2b9132ca85b2d4c53966c8f9ee9cc24c2d7d5c7fe7feda4132a497df89",
+    "N45E006.hgt": "a76919f7f9f7b77ec5bb76e06e8812f8a2d49e3b517abf3138f47ded9607e656",
+    "N45E007.hgt": "d0226d1aa745b23840fa8471eee135f4e2660210270eef9152ea8e80abd2ccaa",
+    "N46E006.hgt": "429fa3e66c58505ecfa6e7ac28a2fceedc571750a815128af1450b9887acb12a",
+    "N46E007.hgt": "082246bfdd655a798c51f17ff50170946d35d8b3a4fa6581698d9fb345e31eb0",
+    "RidgeKeys.json": "ac251b3344a38e6ebd21383c3ec24eb216560f30462ba0fed20b94abdbac3db8",
+    "SOURCES.md": "d865756958999a8c4f608da562917478bd47a78c0d6f29fb8c32feb822fc2ec9"
+  }
+}

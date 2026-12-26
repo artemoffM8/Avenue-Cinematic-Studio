@@ -1,0 +1,95 @@
+{
+  "keys": [
+    {
+      "pose": {
+        "altitude": 0.225,
+        "east": -0.8989551,
+        "heading": 20.849949,
+        "north": -1.4357264,
+        "tilt": 15
+      },
+      "time": 0
+    },
+    {
+      "pose": {
+        "altitude": 0.181,
+        "east": -0.86652845,
+        "heading": 44.91022,
+        "north": -1.154884,
+        "tilt": 21
+      },
+      "time": 0.19
+    },
+    {
+      "pose": {
+        "altitude": 0.215,
+        "east": -0.8111091,
+        "heading": 41.588703,
+        "north": -1.0896456,
+        "tilt": 12
+      },
+      "time": 0.255
+    },
+    {
+      "pose": {
+        "altitude": 0.158,
+        "east": -0.6057381,
+        "heading": 31.528803,
+        "north": -0.9517711,
+        "tilt": 16
+      },
+      "time": 0.39
+    },
+    {
+      "pose": {
+        "altitude": 0.178,
+        "east": -0.47519666,
+        "heading": 44.488117,
+        "north": -0.67064005,
+        "tilt": 10.5
+      },
+      "time": 0.495
+    },
+    {
+      "pose": {
+        "altitude": 0.165,
+        "east": -0.35434023,
+        "heading": 55.64056,
+        "north": -0.43121666,
+        "tilt": 18
+      },
+      "time": 0.59
+    },
+    {
+      "pose": {
+        "altitude": 0.196,
+        "east": -0.02788547,
+        "heading": 28.076914,
+        "north": -0.26223087,
+        "tilt": 23
+      },
+      "time": 0.75
+    },
+    {
+      "pose": {
+        "altitude": 0.265,
+        "east": 0.040316686,
+        "heading": 11.455067,
+        "north": -0.0844077,
+        "tilt": 12
+      },
+      "time": 0.84
+    },
+    {
+      "pose": {
+        "altitude": 0.315,
+        "east": 0.074600525,
+        "heading": 0.26067957,
+        "north": 0.056595653,
+        "tilt": 8.5
+      },
+      "time": 1
+    }
+  ],
+  "version": 1
+}

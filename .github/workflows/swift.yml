@@ -1,33 +1,41 @@
-name: Avenue CI
-
+name: macOS
 on:
   push:
-    branches:
-      - master
+    branches: [master]
   pull_request:
-    branches: 
-      - '*'
-      
-defaults:
-  run:
-    shell: zsh --login --errexit --pipefail {0}
-    
-env:
-  NSUnbufferedIO: YES
-  
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  mac:
-    name: Build
-    runs-on: macos-latest
+  verify:
+    name: Build and test Avenue
+    runs-on: macos-26
+    timeout-minutes: 25
     steps:
-    - uses: actions/checkout@v7
-    - name: Build Avenue GPX Viewer
-      run: >
-            xcodebuild clean build
-            -project "Avenue.xcodeproj" 
-            -scheme "Avenue" 
-            -destination "generic/platform=macOS" 
-            CODE_SIGNING_ALLOWED=NO
-            CODE_SIGNING_REQUIRED=NO
-            CODE_SIGN_IDENTITY=""
-            CODE_SIGN_ENTITLEMENTS=""
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Validate demo data
+        run: python3 Demo/verify.py
+
+      - name: Build and test the pinned project
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          project=(-project Avenue.xcodeproj -scheme Avenue
+            -destination 'platform=macOS,arch=arm64'
+            -onlyUsePackageVersionsFromResolvedFile
+            -derivedDataPath "$RUNNER_TEMP/Avenue")
+          xcodebuild "${project[@]}" -configuration Debug -parallel-testing-enabled NO clean test
+          xcodebuild "${project[@]}" -configuration Release build
+          codesign --verify --deep --strict "$RUNNER_TEMP/Avenue/Build/Products/Release/Avenue.app"
+          git diff --exit-code -- Avenue.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved

@@ -1,87 +1,60 @@
-<p align="center">
-  <img width=65% height=65% src="https://github.com/vincentneo/Avenue-GPX-Viewer/blob/master/Resources/AvenueNewBadge.png"/>
-  <br/>
-  <b> A simple GPS exchange format viewer for macOS. </b>
-  <br/>
-  <a href="https://github.com/vincentneo/Avenue-GPX-Viewer/actions">
-    <img src="https://github.com/vincentneo/Avenue-GPX-Viewer/actions/workflows/swift.yml/badge.svg"/>
-  </a>
-  <a href="https://github.com/vincentneo/CoreGPX">
-    <img src="https://img.shields.io/badge/CoreGPX-v0.9.0-yellow.svg"/>
-  </a>
-  <a href="https://swift.org">
-    <img src="https://img.shields.io/badge/Swift-5.2-orange.svg"/>
-  </a>
-  <a href="https://github.com/vincentneo/Avenue-GPX-Viewer/blob/master/LICENSE">
-    <img src="https://img.shields.io/badge/license-GPLv3-red.svg"/>
-  </a>
-  <a href="https://support.apple.com/en-us/HT208202">
-    <img src="https://img.shields.io/badge/platform-macOS >= 10.12-purple.svg"/>
-  </a>
-  <a href="https://github.com/vincentneo/Avenue-GPX-Viewer/releases/latest">
-    <img src="https://img.shields.io/github/v/release/vincentneo/Avenue-GPX-Viewer?include_prereleases"/>
-  </a>
-  <br/>
-  <a href="https://apps.apple.com/app/apple-store/id1523681067?pt=121799545&ct=WebsiteLink&mt=8">
-    <img src="https://raw.githubusercontent.com/vincentneo/vincentneo.github.io/master/images/mac-appstore-black.svg"/>
-  </a>
-  
-</p>
+<div align="center">
 
-Avenue is a GPX file viewer that aims to allow quick and easy access to the data in a GPX file. 
+# Avenue · Cinematic Studio
 
-Requires macOS 10.12 Sierra and above.
-<p align="center">
-  <img width=65% height=65% src="https://github.com/vincentneo/Avenue-GPX-Viewer/blob/master/Resources/Screenshot.png"/>
-</p>
+**Turn a GPX track into a mountain film on your Mac.**
 
-For easier management, future updates will be distributed on the Mac App Store. You can still build your own copy using Xcode, if you wish.
+[Download the films](https://github.com/artemoffM8/Avenue-Cinematic-Studio/releases/tag/studio-preview-1) · [Try Mont Blanc](#fly-the-tour-du-mont-blanc) · [Inside the renderer](Docs/Engineering.md) · [Build checks](https://github.com/artemoffM8/Avenue-Cinematic-Studio/actions/workflows/swift.yml)
 
-Avenue is based on some codes over at [iOS-Open-GPX-Tracker](https://github.com/merlos/iOS-Open-GPX-Tracker).
-This application was developed by the contributor of the project (me), initally as a personal use app,
-eventually it is developed to being more complete, and that it can be expected to be improved on as time goes by.
+<a href="https://github.com/artemoffM8/Avenue-Cinematic-Studio/releases/tag/studio-preview-1"><img src="Demo/flight.webp" width="988" alt="Three Avenue exports side by side. A sunrise flight over a ridge, a moving trail marker with an elevation graph, and a sunset flight with camera keyframes."></a>
 
-## Features
-- Shows GPX file contents on Apple Maps (Waypoint and Track point support)
-- Display of total distance of the tracks 
-- Dark mode support
-- Minimap for easier locating in complicated tracks (can be disabled)
-- Auto restore of previous settings when reopened (like chosen map source, etc)
-- Support for third-party map sources
-  - Open Street Map
-  - Carto DB (with Retina Support)
-  - OpenTopoMap
-  - Wikimedia Foundation (with Retina Support)
+<sub>Tour du Mont Blanc · Stages 07–09 · 43.88 km · 1,182 points · Four elevation tiles</sub><br>
+<sub>Route © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> via TrekTMB · EU-DEM profile · NASA SRTM terrain · <a href="Demo/SOURCES.md">Credits</a></sub>
 
-## Upcoming features
-- Display of total tracked time
-- Documentation
+</div>
 
-## Contributing
-Contributions to this project will be more than welcomed. Feel free to add a pull request or open an issue.
-If you require a feature that has yet to be available, do open an issue, describing why and what the feature could bring and how it would help you!
+This independent fork builds on [Vincent Neo’s Avenue](https://github.com/vincentneo/Avenue-GPX-Viewer). Pick a climb on the elevation chart, follow it across a 3D terrain model, then choose which parts of the trip appear in the film. The editor runs locally with AppKit, Metal and AVFoundation.
 
-Please do note that by contributing, you are providing me (Vincent Neo) the rights to include and distribute those changes on the binary app published on the App Store (which is released under Apple's Standard License Agreement).
+## Watch with sound
 
-## Like the project? Check out these too!
-- [iOS-Open-GPX-Tracker](https://github.com/merlos/iOS-Open-GPX-Tracker), an awesome open-sourced GPS tracker for iOS and watchOS.
-- [LocaleComplete](https://github.com/vincentneo/LocaleComplete), a small library to make `Locale` identifier hunting more easy and straightforward.
-- [CoreGPX](https://github.com/vincentneo/CoreGPX), a library for parsing and creation of GPX files.
+| Film | Camera and soundtrack | MP4 |
+| --- | --- | --- |
+| [Ridgeline](https://github.com/artemoffM8/Avenue-Cinematic-Studio/releases/download/studio-preview-1/Ridgeline-Reel.mp4) | A continuous flight over five ridges with the full instrumental score | 1080 × 1920 · 30 s |
+| [Alpenglow](https://github.com/artemoffM8/Avenue-Cinematic-Studio/releases/download/studio-preview-1/Alpenglow-Sound-4K.mp4) | Nine camera keys at sunset. Listen for the change at 7.5 seconds | 2160 × 3840 · 15 s |
+| [Trail](https://github.com/artemoffM8/Avenue-Cinematic-Studio/releases/download/studio-preview-1/Mont-Blanc-Trail-4K.mp4) | Follow the route with live distance, elevation and wind alone | 2160 × 3840 · 15 s |
 
-## License
-Avenue GPX Viewer for macOS. 
+## Fly the Tour du Mont Blanc
 
-Copyright © 2020-2023 Vincent Neo, with certain codes belonging to Juan M. Merlos (@merlos) from [iOS-Open-GPX-Tracker](https://github.com/merlos/iOS-Open-GPX-Tracker), used with permission.
+**Source preview for macOS.** Use a Mac with Metal and a recent Xcode. The shared scheme uses local ad hoc signing. No Apple developer team or API key is needed. The first build resolves CoreGPX and MapCache through Swift Package Manager.
 
-This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+```sh
+git clone https://github.com/artemoffM8/Avenue-Cinematic-Studio.git
+cd Avenue-Cinematic-Studio
+open Avenue.xcodeproj
+```
 
-This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+1. Choose **Avenue → My Mac** and press **⌘R**. Download and unpack the [Mont Blanc demo kit](https://github.com/artemoffM8/Avenue-Cinematic-Studio/releases/download/studio-preview-1/Mont-Blanc-Demo.zip).
+2. In the launch window press **⇧⌘R** and open `Mont-Blanc.gpx`. This opens the replay directly, without requesting a basemap.
+3. Pause playback. Choose **3D · Local HGT…**, select all four HGT files together and wait for **Metal**.
+4. Choose **Studio… → Load keys… → RidgeKeys.json**. Select **Reel · 9:16**, **Clean film**, **Sunset** and **15 sec**.
+5. Turn on **Beat Sync** and press **Play**. Choose **4K UHD → Export MP4…** to render a vertical movie.
 
-You should have received a copy of the GNU General Public License along with this program. If not, see http://www.gnu.org/licenses/.
+For a quick trial without the terrain download, use [the included GPX](Demo/Mont-Blanc.gpx) and **3D · GPX**. The surrounding terrain in this mode is simulated from the recorded elevations.
 
-Please note that this source code was released under the GPL license. So any change on the code shall be made publicly available and distributed under the GPL license (this does not apply to the swift packages included in the project which have their own license).
+## What you can edit
 
-## Dependency
-- [CoreGPX](https://github.com/vincentneo/CoreGPX), used for parsing and handling of GPX files.
-- [MapCache](https://github.com/merlos/MapCache), awesome third-party map caching library.
-- [Iconizer](https://github.com/raphaelhanneken/iconizer), for the draggable file icon on toolbar, for v1.4.x and above. 
+- **Route.** Link the map and elevation graph, drag to compare a section, then replay just that stretch.
+- **Camera.** Follow the marker, fly over nearby ridges or place up to 48 keys. Save camera positions and timing as portable JSON.
+- **Light and weather.** Change the sun angle, clouds, shadows, haze and snow. Scrubbing back returns the weather to the same point in the shot.
+- **Sound.** Mix the two included layers independently. Beat Sync uses measured attacks in the built-in 96 BPM score. Muting removes the audio track from the MP4.
+- **Delivery.** Export 15, 30 or 60 seconds at 30 fps in landscape or portrait. Choose a clean frame, a route line or live statistics.
+
+## Before sharing a personal track
+
+Use **⇧⌘E** to preview a separate geometry-only GPX with endpoint exclusion zones. The remaining coordinates are still real. **Clean film** hides overlays, but a recognizable ridge or route can still identify a location. The standard map view may contact its tile provider. The local replay path above works with files on your Mac.
+
+[Build and test notes](Docs/Engineering.md) · [Demo data and audio credits](Demo/SOURCES.md) · [Upstream notices](Docs/Notices.md) · [GPLv3](LICENSE)
+
+Modified on 25 December 2026 by [artemoffM8](https://github.com/artemoffM8). This fork adds route analytics, privacy export, 3D replay, camera editing, weather, audio and film export to the original viewer. The application is distributed under the GNU GPL version 3 or later. The public route data is licensed separately under ODbL 1.0.
+
+Avenue GPX Viewer for macOS © 2020–2023 Vincent Neo. Portions by Juan M. Merlos from [iOS-Open-GPX-Tracker](https://github.com/merlos/iOS-Open-GPX-Tracker), used with permission. The [original license and warranty notices](Docs/Notices.md) apply.
