@@ -4,6 +4,14 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch:
+    inputs:
+      architecture:
+        description: macOS runner architecture
+        type: choice
+        options:
+          - intel
+          - arm64
+        default: intel
 
 permissions:
   contents: read
@@ -15,7 +23,7 @@ concurrency:
 jobs:
   verify:
     name: Build and test Avenue
-    runs-on: macos-26
+    runs-on: ${{ inputs.architecture == 'arm64' && 'macos-26' || 'macos-26-intel' }}
     timeout-minutes: 25
     steps:
       - name: Check out source
@@ -32,7 +40,7 @@ jobs:
           set -euo pipefail
           xcodebuild -version
           project=(-project Avenue.xcodeproj -scheme Avenue
-            -destination 'platform=macOS,arch=arm64'
+            -destination "platform=macOS,arch=$(uname -m)"
             -onlyUsePackageVersionsFromResolvedFile
             -derivedDataPath "$RUNNER_TEMP/Avenue")
           xcodebuild "${project[@]}" -configuration Debug -parallel-testing-enabled NO clean test
