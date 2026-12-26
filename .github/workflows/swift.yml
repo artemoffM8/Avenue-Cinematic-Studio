@@ -23,8 +23,10 @@ concurrency:
 jobs:
   verify:
     name: Build and test Avenue
-    runs-on: ${{ inputs.architecture == 'arm64' && 'macos-26' || 'macos-26-intel' }}
-    timeout-minutes: 25
+    runs-on: ${{ inputs.architecture == 'arm64' && 'macos-26' || 'macos-15-intel' }}
+    timeout-minutes: 22
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -34,16 +36,28 @@ jobs:
       - name: Validate demo data
         run: python3 Demo/verify.py
 
-      - name: Build and test the pinned project
-        shell: bash
+      - name: Check Xcode and Metal tools
+        timeout-minutes: 5
         run: |
-          set -euo pipefail
           xcodebuild -version
-          project=(-project Avenue.xcodeproj -scheme Avenue
-            -destination "platform=macOS,arch=$(uname -m)"
-            -onlyUsePackageVersionsFromResolvedFile
-            -derivedDataPath "$RUNNER_TEMP/Avenue")
-          xcodebuild "${project[@]}" -configuration Debug -parallel-testing-enabled NO clean test
-          xcodebuild "${project[@]}" -configuration Release build
+          if ! xcrun metal --version; then
+            xcodebuild -downloadComponent MetalToolchain
+            xcrun metal --version
+          fi
+
+      - name: Clean Release build
+        timeout-minutes: 8
+        run: |
+          xcodebuild -project Avenue.xcodeproj -scheme Avenue \
+            -destination "platform=macOS,arch=$(uname -m)" -configuration Release \
+            -onlyUsePackageVersionsFromResolvedFile -derivedDataPath "$RUNNER_TEMP/Avenue" clean build
           codesign --verify --deep --strict "$RUNNER_TEMP/Avenue/Build/Products/Release/Avenue.app"
+
+      - name: Run XCTest
+        timeout-minutes: 8
+        run: |
+          xcodebuild -project Avenue.xcodeproj -scheme Avenue \
+            -destination "platform=macOS,arch=$(uname -m)" -configuration Debug \
+            -onlyUsePackageVersionsFromResolvedFile -derivedDataPath "$RUNNER_TEMP/Avenue" \
+            -parallel-testing-enabled NO test
           git diff --exit-code -- Avenue.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
